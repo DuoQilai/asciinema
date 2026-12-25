@@ -12,9 +12,9 @@
 | 8   | Milk-V Megrez            | EIC7700X      | SiFive P550      | 已实测        |
 | 9   | RISC-V Book（如意笔记本甲辰版）    | TH1520        | XuanTie C910     | 已实测        |
 | 10  | RISC-V Book 2（如意二代笔记本）   | A210          | 4xC920 + 4xC908  | 已实测        |
-| 11  | SpacemiT K3 Pico-ITX     | SpacemiT K3   | X100             | 完成用例       |
+| 11  | SpacemiT K3 Pico-ITX     | SpacemiT K3   | 8xX100 + 8xA100  | 已实测        |
 | 12  | Milk-V Jupiter2 Dev Kit     | SpacemiT K3   | X100             | 完成用例       |
-| 13  | K3 CoM260 Kit 16G    | SpacemiT K3   | X100             | 完成用例       |
+| 13  | K3 CoM260 Kit 16G    | SpacemiT K3   | 8xX100 + 8xA100  | 已实测        |
 | 15  | SpacemiT V100-C2201 | SpacemiT V100 | Kunminghu V2R2 + X100 | 已实测 |
 
 测试14种RISC-V设备上GCC和LLVM工具链的测试情况，验证 GCC 和 LLVM 工具链是否能在目标RISC-V设备上正常安装、编译和运行程序。通过 Hello World 和 Coremark 两个程序验证基本功能和性能。使用 RuyiSDK作为统一的工具链管理工具，确保测试环境的一致性。设备型号列表如下：
@@ -48,7 +48,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential                                                                                                                                        | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                            | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                     | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                     | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk<br>. venv-gnu-ruyisdk/bin/ruyi-activate                                                                                                                  | 成功创建并激活虚拟环境     |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                     | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -77,7 +77,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential                                                                                                                                                                        | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                                                                            | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                                                     | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                                                     | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk<br>. venv-gnu-ruyisdk/bin/ruyi-activate                                                                                                                                        | 成功创建并激活虚拟环境        |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                                                     | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc                                 | 输出Hello, World! |
@@ -106,7 +106,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential                                                                                                                                        | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                                            | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                     | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                     | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-ebc7702<br>. venv-gnu-ruyisdk-ebc7702/bin/ruyi-activate                                                                                        | 成功创建并激活虚拟环境        |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                     | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -136,7 +136,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential                                                                                                                                                                                                                                                                                                                                  | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                                                                                                                                                                                                                      | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                                                                                                                                                                                                               | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                                                                                                                                                                                                               | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-sg2044<br>. venv-gnu-ruyisdk-sg2044/bin/ruyi-activate                                                                                                                                                                                                                                                                                              | 成功创建并激活虚拟环境     |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                                                                                                                                                                                                               | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc                                                                                                                                                                                           | 输出Hello, World! |
@@ -165,7 +165,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential openssl ca-certificates; sudo update-ca-certificates | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                            | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                     | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                     | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-a210-sodimm-v2<br>. venv-gnu-ruyisdk-a210-sodimm-v2/bin/ruyi-activate                                                                          | 成功创建并激活虚拟环境     |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                     | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -194,7 +194,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | --- | --- |
 | 1 | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2 | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version | 成功安装 |
-| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625) | 成功安装 |
+| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4 | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk<br>. venv-gnu-ruyisdk/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5 | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6 | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -223,7 +223,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | --- | --- |
 | 1 | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2 | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.amd64<br>chmod +x ./ruyi-0.50.0.amd64<br>sudo cp -v ./ruyi-0.50.0.amd64 /usr/local/bin/ruyi<br>ruyi version | 成功安装 |
-| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625) | 成功安装 |
+| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4 | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk generic gcc-env<br>. gcc-env/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5 | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6 | 编译Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc -static -march=rv64imafdc hello.c -o hello-gcc | 成功编译 |
@@ -262,7 +262,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | --- | --- |
 | 1 | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2 | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version | 成功安装 |
-| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625) | 成功安装 |
+| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4 | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-megrez<br>. venv-gnu-ruyisdk-megrez/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5 | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6 | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -291,7 +291,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo yum update -y<br>sudo yum install -y wget tar zstd xz git gcc gcc-c++ make | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                            | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                     | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                     | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-riscv-book<br>. venv-gnu-ruyisdk-riscv-book/bin/ruyi-activate                                                                                  | 成功创建并激活虚拟环境     |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                     | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -320,7 +320,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | --- | --- |
 | 1 | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2 | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version | 成功安装 |
-| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625) | 成功安装 |
+| 3 | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4 | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-riscv-book-2<br>. venv-gnu-ruyisdk-riscv-book-2/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5 | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6 | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -349,7 +349,7 @@ LLVM测试：创建并激活LLVM虚拟环境，验证Clang版本，编译并运�
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1   | 安装依赖包<br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential                                                                                                                                                                                                  | 成功安装            |
 | 2   | 安装ruyi包管理器<br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br>chmod +x ./ruyi-0.50.0.riscv64<br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi<br>ruyi version                                                                                      | 成功安装            |
-| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install gnu-ruyisdk (0.20260625.0)<br>ruyi install llvm-ruyisdk (22.1.8-ruyi.20260625)                                                                                                                                                               | 成功安装            |
+| 3   | 安装GCC和LLVM工具链<br>ruyi update<br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)'                                                                                                                                                               | 成功安装            |
 | 4   | 创建并激活ruyi虚拟环境（GCC）<br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-k3<br>. venv-gnu-ruyisdk-k3/bin/ruyi-activate                                                                                                                                                                      | 成功创建并激活虚拟环境     |
 | 5   | 验证GCC版本<br>riscv64-ruyisdk-linux-gnu-gcc -v                                                                                                                                                                                                                                               | 输出版本号           |
 | 6   | 编译并运行Hello World（GCC）<br>cat &lt;&lt; EOF &gt; hello.c<br>#include &lt;stdio.h&gt;<br>int main() {<br>printf("Hello, World!\\n");<br>return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc                                                           | 输出Hello, World! |
@@ -399,7 +399,7 @@ Illegal instruction (core dumped)
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1. | 安装系统依赖包：<br><br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2. | 安装ruyi包管理器（版本0.50.0）：<br><br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br><br>chmod +x ./ruyi-0.50.0.riscv64<br><br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi | 成功安装 |
-| 3. | 安装GCC和LLVM工具链：<br><br>ruyi update<br><br>ruyi install gnu-ruyisdk(0.20260625.0)<br><br>ruyi install llvm-ruyisdk(22.1.8-ruyi.20260625) | 成功安装 |
+| 3. | 安装GCC和LLVM工具链：<br><br>ruyi update<br><br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br><br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4. | 创建并激活ruyi虚拟环境（GCC）：<br><br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-jupiter2<br><br>. venv-gnu-ruyisdk-jupiter2/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5. | 验证GCC版本：<br><br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6. | 编译并运行Hello World（GCC）：<br><br>cat << EOF > hello.c<br>#include <stdio.h><br>int main() {<br>    printf("Hello, World!\\n");<br>    return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
@@ -428,7 +428,7 @@ Illegal instruction (core dumped)
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | 1. | 安装系统依赖包：<br><br>sudo apt update; sudo apt install -y wget tar zstd xz-utils git build-essential | 成功安装 |
 | 2. | 安装ruyi包管理器（版本0.50.0）：<br><br>wget https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.50.0/ruyi-0.50.0.riscv64<br><br>chmod +x ./ruyi-0.50.0.riscv64<br><br>sudo cp -v ./ruyi-0.50.0.riscv64 /usr/local/bin/ruyi | 成功安装 |
-| 3. | 安装GCC和LLVM工具链：<br><br>ruyi update<br><br>ruyi install gnu-ruyisdk(0.20260625.0)<br><br>ruyi install llvm-ruyisdk(22.1.8-ruyi.20260625) | 成功安装 |
+| 3. | 安装GCC和LLVM工具链：<br><br>ruyi update<br><br>ruyi install 'gnu-ruyisdk(==0.20260625.0)'<br><br>ruyi install 'llvm-ruyisdk(==22.1.8-ruyi.20260625)' | 成功安装 |
 | 4. | 创建并激活ruyi虚拟环境（GCC）：<br><br>ruyi venv -t gnu-ruyisdk manual venv-gnu-ruyisdk-com260<br><br>. venv-gnu-ruyisdk-com260/bin/ruyi-activate | 成功创建并激活虚拟环境 |
 | 5. | 验证GCC版本：<br><br>riscv64-ruyisdk-linux-gnu-gcc -v | 输出版本号 |
 | 6. | 编译并运行Hello World（GCC）：<br><br>cat << EOF > hello.c<br>#include <stdio.h><br>int main() {<br>    printf("Hello, World!\\n");<br>    return 0;<br>}<br>EOF<br>riscv64-ruyisdk-linux-gnu-gcc hello.c -o hello-gcc<br>./hello-gcc | 输出Hello, World! |
