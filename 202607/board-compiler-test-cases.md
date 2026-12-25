@@ -12,7 +12,7 @@
 | 8   | Milk-V Megrez            | EIC7700X      | SiFive P550      | 已实测        |
 | 9   | RISC-V Book（如意笔记本甲辰版）    | TH1520        | XuanTie C910     | 已实测        |
 | 10  | RISC-V Book 2（如意二代笔记本）   | A210          | 4xC920 + 4xC908  | 已实测        |
-| 11  | SpacemiT K3 Pico-ITX     | SpacemiT K3   | X100             | 完成用例       |
+| 11  | SpacemiT K3 Pico-ITX     | SpacemiT K3   | X100             | 已实测        |
 | 12  | Milk-V Jupiter2 Dev Kit     | SpacemiT K3   | X100             | 完成用例       |
 | 13  | K3 CoM260 Kit 16G    | SpacemiT K3   | X100             | 已实测        |
 | 15  | SpacemiT V100-C2201 | SpacemiT V100 | Kunminghu V2R2 + X100 | 已实测 |
