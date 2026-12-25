@@ -14,7 +14,7 @@
 | 10  | RISC-V Book 2（如意二代笔记本）   | A210          | 4xC920 + 4xC908  | 已实测        |
 | 11  | SpacemiT K3 Pico-ITX     | SpacemiT K3   | X100             | 完成用例       |
 | 12  | Milk-V Jupiter2 Dev Kit     | SpacemiT K3   | X100             | 完成用例       |
-| 13  | K3 CoM260 Kit 16G    | SpacemiT K3   | X100             | 完成用例       |
+| 13  | K3 CoM260 Kit 16G    | SpacemiT K3   | X100             | 已实测        |
 | 15  | SpacemiT V100-C2201 | SpacemiT V100 | Kunminghu V2R2 + X100 | 已实测 |
 
 测试14种RISC-V设备上GCC和LLVM工具链的测试情况，验证 GCC 和 LLVM 工具链是否能在目标RISC-V设备上正常安装、编译和运行程序。通过 Hello World 和 Coremark 两个程序验证基本功能和性能。使用 RuyiSDK作为统一的工具链管理工具，确保测试环境的一致性。设备型号列表如下：
